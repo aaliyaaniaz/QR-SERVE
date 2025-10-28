@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+
+
+<style>
+    @media (max-width:767px) {
+        .table {
+            font-size: 12px !important;
+        }
+
+        th, td {
+            padding: 5px !important;
+        }
+
+        .btn {
+            font-size: 10px !important;
+            padding: 4px 8px !important;
+        }
+    }
+</style>
+
+<div class="container mt-5" style="min-height: 70vh">
+    {% for msg in messages %}
+    <div class="alert {% if msg.tags == 'error' %} alert-danger {% else %} alert-{{ msg.tags }} {% endif %} alert-dismissible fade show" role="alert">
+        <strong>{{ msg }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    
+    {% if orders %}
+        <h1>Your Orders</h1><hr>
+
+        <div class="table-responsive-xxl">
+            <table class="table table-striped-columns">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Placed On</th>
+                        <th>Status</th>
+                        <th>View</th>
+                        <th>Verify</th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.created_at }}</td>
+                        <td>
+                            {% if order.is_served %} 
+                            <button type="button" class="btn btn-outline-info">Order Ready</button> 
+                            {% else %} 
+                            <button type="button" class="btn btn-outline-warning">Pending</button>  
+                            {% endif %}
+                        </td>
+                        <td><a href="{% url 'order_details' order.id %}"><button type="button" class="btn btn-outline-primary">View</button></a></td>
+                        <td>
+                            {% if order.is_served %} 
+                                <form action="{% url 'serve_order' %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" value="{{order.id}}" name="order_id" required>
+                                    <button type="submit" class="btn btn-outline-success">Served? ✅</button>
+                                </form>
+                            {% else %} 
+                                <button type="button" class="btn btn-outline-secondary">Waiting...</button>  
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="notFound">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                You Don't Have Any Oders
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

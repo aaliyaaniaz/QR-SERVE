@@ -1,0 +1,100 @@
+
+
+<div class="modal fade" id="addCart{{portion.id}}" tabindex="-1" aria-labelledby="addCartLabel{{portion.id}}" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="addCartLabel{{portion.id}}">{{food_data.food.title}}</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{% url 'add_cart' %}" method="post">
+                <div class="modal-body">
+                    {% csrf_token %}
+                    <input type="hidden" name="portion_id" value="{{portion.id}}">
+                    {% if food_data.food.details %}
+                        <p><b>Details:</b> {{food_data.food.details}}</p>
+                    {% endif %}
+
+                    <div class="row container">
+                        <div class="form-group mb-3 col-md-5">
+                            <label for="portion{{portion.id}}" class="form-label">Portion: </label>
+                            <input type="text" id="portion{{portion.id}}" value="{{portion.name}}" class="form-control" style="width: 200px" required disabled>
+                        </div>
+                        <div class="form-group mb-3 col-md-5">
+                            <label for="price{{portion.id}}" class="form-label">Price: </label>
+                            <input type="text" id="price{{portion.id}}" value="{{portion.price}}₹" class="form-control" style="width: 200px" required disabled>
+                        </div>
+                    </div>
+
+                    <div class="row container">
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="qty{{portion.id}}" class="form-label">Select Quantity: </label>
+                            <div class="input-group" style="width: 200px">
+                                <button class="btn btn-outline-secondary" type="button" onclick="decrement('{{portion.id}}')">-</button>
+                                <input 
+                                    type="number" 
+                                    id="qty{{portion.id}}" 
+                                    name="qty" 
+                                    value="1" 
+                                    min="1" 
+                                    class="form-control text-center" 
+                                    required
+                                    readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="increment('{{portion.id}}')">+</button>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3 col-md-5">
+                            <label for="total{{portion.id}}" class="form-label">Total Price: </label>
+                            <input type="text" id="total{{portion.id}}" value="{{portion.price}}₹" class="form-control" style="width: 200px" required disabled>
+                        </div>  
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-plus"></i> Add</button>
+                </div>      
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function increment(id) {
+        const qtyInput = document.getElementById('qty' + id);
+        qtyInput.stepUp();
+        updateTotal(id);
+    }
+
+    function decrement(id) {
+        const qtyInput = document.getElementById('qty' + id);
+        if (qtyInput.value > qtyInput.min) {
+            qtyInput.stepDown();
+            updateTotal(id);
+        }
+    }
+
+    function updateTotal(id) {
+        const qtyInput = document.getElementById('qty' + id);
+        const priceInput = document.getElementById('price' + id);
+        const totalInput = document.getElementById('total' + id);
+
+        const quantity = parseInt(qtyInput.value) || 0;
+        const priceValue = parseFloat(priceInput.value.replace('₹', ''));
+
+        if (!isNaN(priceValue)) {
+            const totalPrice = priceValue * quantity;
+            totalInput.value = `${totalPrice.toFixed(2)}₹`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[id^="qty"]').forEach(function (qtyInput) {
+            qtyInput.addEventListener('input', function () {
+                const portionId = qtyInput.id.replace('qty', ''); 
+                updateTotal(portionId);
+            });
+        });
+    });
+</script>

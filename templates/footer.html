@@ -1,0 +1,128 @@
+{% load static %}
+
+<style>
+    footer {
+        padding:50px 0;
+        background-color:#c9c9c9;
+        color:#4b4c4d;
+    }
+
+    footer h3 {
+        margin-top:0;
+        margin-bottom:12px;
+        font-weight:bold;
+        font-size:16px;
+    }
+
+    footer ul {
+        padding:0;
+        list-style:none;
+        line-height:1.6;
+        font-size:14px;
+        margin-bottom:0;
+    }
+
+    footer ul a {
+        color:inherit;
+        text-decoration:none;
+        opacity:0.8;
+    }
+
+    footer ul a:hover {
+        opacity:1;
+    }
+
+    footer .item.social {
+        text-align:right;
+    }
+
+    @media (max-width:767px) {
+        footer .item {
+            text-align: start;
+            padding-bottom:20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        footer .item.social {
+            text-align:center;
+        }
+    }
+
+    footer .item.social > a {
+        font-size:24px;
+        width:40px;
+        height:40px;
+        line-height:40px;
+        display:inline-block;
+        text-align:center;
+        border-radius:50%;
+        border: none;
+        margin-left:10px;
+        margin-top:22px;
+        color:inherit;
+        opacity:0.75;
+    }
+
+    footer .item.social > a:hover {
+        opacity:0.9;
+    }
+
+    @media (max-width:991px) {
+        footer .item.social > a {
+            margin-top:40px;
+        }
+    }
+
+    @media (max-width:767px) {
+            footer .item.social > a {
+            margin-top:10px;
+        }
+    }
+
+    footer .copyright {
+        margin-top:14px;
+        margin-bottom:0;
+        font-size:13px;
+        opacity:0.6;
+    }
+</style>
+
+
+<footer>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-4 col-md-3 item">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Dine-In & Takeaway</a></li>
+                    <li><a href="{% url 'home' %}">Online Ordering</a></li>
+                    <li><a href="{% url 'home' %}">Event Catering</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4 col-md-3 item">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="{% url 'about' %}">Passion for Flavors</a></li>
+                    <li><a href="{% url 'about' %}">Committed to Quality</a></li>
+                    <li><a href="{% url 'about' %}">Customer-Centric Approach</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4 col-md-3 item">
+                <h3>Careers</h3>
+                <ul>
+                    <li><a href="{% url 'review' %}">Join Our Team</a></li>
+                    <li><a href="{% url 'review' %}">Grow with Us</a></li>
+                    <li><a href="{% url 'review' %}">A Rewarding Experience</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 item social">
+                <a href="#" class="bi bi-facebook"></a>
+                <a href="https://github.com/MrMKN" class="bi bi-github"></a>
+                <a href="https://t.me/Mr_MKN" class="bi bi-telegram"></a>
+                <a href="#" class="bi bi-instagram"></a>
+                <p class="copyright">QR Serve © 2024</p>
+            </div>
+        </div>
+    </div>
+</footer>

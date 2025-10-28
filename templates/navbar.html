@@ -1,0 +1,112 @@
+{% load static %}
+
+<nav class="navbarFull navbar navbar-expand-lg" style="background-color: #c9c9c9;">
+    <div class="container-fluid mt-1 mb-1">
+        <a class="navbar-brand d-flex justify-content-between align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'images/logo.png' %}" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+            <b class="ms-3">QR Serve</b>
+        </a>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/about/' %} active {% endif %}" href="{% url 'about' %}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/review/' %} active {% endif %}" href="{% url 'review' %}">Review</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.path == '/cart/' or request.path == '/order_list/' %} active {% endif %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'cart' %}">My Cart</a></li>
+                        <li><a class="dropdown-item" href="{% url 'order_list' %}">My Orders</a></li>
+                        <li><a class="dropdown-item" href="/staff/">Your Staff ?</a></li>
+                        <!-- <li><a class="dropdown-item" href="/admin/">Your Admin ?</a></li> -->
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'foods' %}">Foods</a>
+                </li>
+            </ul>
+            <form class="d-flex align-items-baseline m-0" method="post" action="{% url 'foods' %}" role="search">
+                {% csrf_token %}
+                <input class="form-control me-2" type="search" name="query" placeholder="Search" aria-label="Search" required>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="m-2">        
+            {% if request.path == '/' %}
+            <a class="navbar-nav position-relative ms-2" href="{% url 'cart' %}">
+                <i class="bi bi-cart4" style="font-size: 30px; font-weight: 900; color: black;"></i>
+                {% if cart_count %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{cart_count}}</span>                     
+                {% endif %}  
+            </a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>
+
+<nav class="navbarMobile navbar navbar-expand-lg" style="background-color: #c9c9c9;">
+    <div class="container-fluid mt-1 mb-1">
+        <a class="navbar-brand d-flex justify-content-between align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'images/logo.png' %}" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+            <b class="ms-3">QR Serve</b>
+        </a>
+
+        <div class="m-2">        
+            {% if request.path == '/' %}
+            <a class="navbar-nav position-relative ms-2" href="{% url 'cart' %}">
+                <i class="bi bi-cart4" style="font-size: 30px; font-weight: bold; color: black;"></i>
+                {% if cart_count %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{cart_count}}</span>                     
+                {% endif %}  
+            </a>
+            {% endif %}
+        </div>
+
+        <button class="navbar-toggler" style="color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggle" aria-controls="navbarToggle" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarToggle">
+            <ul class="navbar-nav me-auto my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/about/' %} active {% endif %}" href="{% url 'about' %}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/review/' %} active {% endif %}" href="{% url 'review' %}">Review</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {% if request.path == '/cart/' or request.path == '/order_list/' %} active {% endif %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'cart' %}">My Cart</a></li>
+                        <li><a class="dropdown-item" href="{% url 'order_list' %}">My Orders</a></li>
+                        <li><a class="dropdown-item" href="/staff/">Your Staff ?</a></li>
+                        <!-- <li><a class="dropdown-item" href="/admin/">Your Admin ?</a></li> -->
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'foods' %}">Foods</a>
+                </li>
+            </ul>
+            <form class="d-flex align-items-baseline m-0" method="post" action="{% url 'foods' %}" role="search">
+                {% csrf_token %}
+                <input class="form-control me-2" type="search" name="query" placeholder="Search" aria-label="Search" required>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>

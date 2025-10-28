@@ -1,0 +1,101 @@
+<div class="modal fade" id="addFoodModal" tabindex="-1" aria-labelledby="addFoodModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addFoodModalLabel">Add Food</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addFoodForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="foodTitle" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="foodTitle" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="foodDetails" class="form-label">Details</label>
+                        <textarea class="form-control" id="foodDetails" name="details" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="foodImage" class="form-label">Image</label>
+                        <input type="file" class="form-control" id="foodImage" name="img">
+                    </div>
+                    <hr>
+                    <div id="portionsContainer">
+                        <div class="portion-group mb-3 row">
+                            <div class="col-md-4">
+                                <label for="portionName" class="form-label">Portion Name</label>
+                                <input type="text" class="form-control" name="portion_name[]" placeholder="Eg: Full, Half" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="portionPrice" class="form-label">Price</label>
+                                <input type="number" class="form-control" name="portion_price[]" placeholder="Eg: 100, 120" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="portionPrice" class="form-label">Remove Portion</label>
+                                <button type="button" class="btn btn-danger btn-sm remove-portion-btn bi bi-trash m-1"> Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-secondary" id="addPortionBtn">Add Portion +</button>
+                        <button type="submit" class="btn btn-primary mt">Save Food</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add new portion group
+    document.getElementById('addPortionBtn').addEventListener('click', function () {
+        const container = document.getElementById('portionsContainer');
+        const portionGroup = `
+            <div class="portion-group mb-3 row">
+                <div class="col-md-4">
+                    <label for="portionName" class="form-label">Portion Name</label>
+                    <input type="text" class="form-control" name="portion_name[]" placeholder="Eg: Full, Half" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="portionPrice" class="form-label">Price</label>
+                    <input type="number" class="form-control" name="portion_price[]" placeholder="Eg: 100, 120" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="portionPrice" class="form-label">Remove Portion</label>
+                    <button type="button" class="btn btn-danger btn-sm remove-portion-btn bi bi-trash" style="padding: 6px 12px;"> Remove</button>
+                </div>
+            </div>`;
+        container.insertAdjacentHTML('beforeend', portionGroup);
+    });
+
+    // Event delegation to handle removing portions
+    document.getElementById('portionsContainer').addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('remove-portion-btn')) {
+            e.target.closest('.portion-group').remove();
+        }
+    });
+
+    // Submit form via AJAX
+    document.getElementById('addFoodForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        fetch('/staff/add_food/', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Food added successfully!');
+                location.reload(); 
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    });
+</script>

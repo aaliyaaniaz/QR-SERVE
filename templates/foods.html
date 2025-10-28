@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+
+
+
+<style>
+    .food-container .row >* {
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .food-container .row {
+        display: flex;
+        justify-content: space-around;
+        padding: 0rem!important;
+        margin: 0rem!important;
+    }
+    .food-container .card {
+        transition: transform 0.5s ease, box-shadow 0.5s ease; 
+        margin: 1rem;
+    }
+
+    .food-container .card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); 
+    }
+
+    @media (max-width:780px) {  
+        .food-container .row {
+            justify-content: center;
+        }    
+    }
+</style>
+
+
+<main style="min-height: 70vh">
+    {% for msg in messages %}
+    <div class="alert {% if msg.tags == 'error' %} alert-danger {% else %} alert-{{ msg.tags }} {% endif %} alert-dismissible fade show" role="alert">
+        <strong>{{ msg }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    
+    <div class="food-container mt-5 mb-5">   
+        <div class="row">
+            {% for food_data in foods %}
+            <div class="card" style="width: 18rem;">
+                <img src="{{food_data.food.img.url}}" class="card-img-top" style="height: 250px;" alt="{{food_data.food.title}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{food_data.food.title}}</h5>
+
+                    {% for portion in food_data.portions %}
+                        <button type="button" class="btn btn-warning m-1" data-bs-toggle="modal" data-bs-target="#addCart{{portion.id}}">
+                            {{portion.name}} {{portion.price}}₹
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+            {% for portion in food_data.portions %}
+                {% include 'partials/add_cart.html' %}
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</main>
+
+{% endblock %}

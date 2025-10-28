@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+
+
+
+<style>
+    body {
+        background-color: #f0f0f0;
+    }
+
+    .carousel {
+        margin: 2rem 4rem;
+    }
+    .carousel .carousel-inner {
+        border-radius: 12px; 
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    }
+    .carousel .carousel-inner img {
+        height: 600px;
+    }
+    .food-container {
+        margin: 2rem 4rem;
+    }  
+    .food-container .row >* {
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .food-container .row {
+        display: flex;
+        justify-content: space-around;
+        padding: 0rem!important;
+        margin: 0rem!important;
+    }
+    .food-container .card {
+        transition: transform 0.5s ease, box-shadow 0.5s ease; 
+    }
+
+    .food-container .card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); 
+    }
+
+    @media (max-width:780px) {  
+        .food-container .row {
+            justify-content: center;
+        }    
+        .carousel {
+            margin: 0rem!important;
+        }
+        .carousel .carousel-inner {
+            border-radius: 0px !important; 
+            box-shadow: none !important;
+        }
+        .carousel .carousel-inner img {
+            height: 200px;
+        }
+        .food-container {
+            margin: 1rem 0rem;
+        }  
+    }
+    
+    .two-column {
+        display: flex;
+        align-items: center;
+        margin-top: 5rem;
+        margin-bottom: 5rem;
+    }
+
+    .two-column p {
+        max-width: 500px;
+    }
+
+    .two-column img {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .image-card {
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .image-card img {
+        width: 300px;
+        height: 200px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .image-card:hover {
+        transform: scale(1.05);
+    }
+
+    .image-card p {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333;
+    }
+    @media (min-width: 430px) and (max-width: 768px) {
+        .image-gallery .col-md-4 {
+            flex: 0 0 auto;
+            width: auto!important;
+        }
+        .image-gallery {
+            justify-content: center;
+        }
+    }
+
+
+</style>
+
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel" >
+    <div class="carousel-inner">
+        {% for carousel in carousels %}
+        <div class="carousel-item {% if forloop.first %} active {% endif %}" data-bs-interval="3000">
+            <img src="{{carousel.img.url}}" class="d-block w-100" alt="Carousel Image">
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<div class="food-container">   
+    <div class="row">
+        {% for food_data in foods %}
+        <div class="card m-3 ps-0 pe-0" style="width: 18rem;">
+            <img src="{{food_data.food.img.url}}" class="card-img-top" style="height: 250px;" alt="{{food_data.food.title}}">
+            <div class="card-body">
+                <h5 class="card-title">{{food_data.food.title}}</h5>
+
+                {% for portion in food_data.portions %}
+                    <button type="button" class="btn btn-warning m-1" data-bs-toggle="modal" data-bs-target="#addCart{{portion.id}}">
+                        {{portion.name}} {{portion.price}}₹
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+        {% for portion in food_data.portions %}
+            {% include 'partials/add_cart.html' %}
+        {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+<main class="container">
+    <a class="btn btn-warning w-100" href="{% url 'foods' %}">More Foods</a>
+
+    <section id="about" class="section two-column row">
+        <div class="col-md-5">
+            <h2>About Us</h2>
+            <p>
+                At <strong>QR Serve</strong>, we combine luxury with exceptional culinary experiences. 
+                Our hotel offers a perfect blend of modern elegance and timeless charm, making every dining moment unforgettable.
+            </p>
+        </div>
+        <div class="col-md-7">
+            <img src="{% static 'images/burger-with-melted-cheese.webp' %}" alt="About Us">
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="section mb-5 mt-5">
+        <div class="text-center"> 
+            <h2>Our Dining Experience</h2>
+            <p>Indulge in a culinary journey like no other. Our dining options include:</p>
+        </div>
+        <div class="image-gallery row mt-5">
+            <div class="image-card col-md-4">
+                <img src="{% static 'images/fine-fining.jpg' %}" alt="Fine Dining">
+                <p>Fine Dining</p>
+            </div>
+            <div class="image-card col-md-4">
+                <img src="{% static 'images/fast-food-bg.png' %}" alt="Buffet">
+                <p>Buffet Experience</p>
+            </div>
+            <div class="image-card col-md-4">
+                <img src="{% static 'images/signature-drink.webp' %}" alt="Signature Drinks">
+                <p>Signature Drinks</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+
+<style>
+    @media (max-width:767px) {
+        .table {
+            font-size: 12px !important;
+        }
+
+        th, td {
+            padding: 5px !important;
+        }
+
+        .btn {
+            font-size: 10px !important;
+            padding: 4px 8px !important;
+        }
+    }
+</style>
+
+<div class="container mt-5" style="min-height: 70vh">
+    {% for msg in messages %}
+    <div class="alert {% if msg.tags == 'error' %} alert-danger {% else %} alert-{{ msg.tags }} {% endif %} alert-dismissible fade show" role="alert">
+        <strong>{{ msg }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+
+
+    {% if items %}
+        <h1>Your Cart</h1>
+        <table class="table table-striped-columns">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.portion.food.title }} [{{ item.portion.name }}]</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.portion.price }}₹</td>
+                    <td>{{ item.total_price }}₹</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-info table-striped">
+                    <td colspan="3" class="table-active">GST</td>
+                    <td>{{gst}} (14%)</td>
+                </tr>
+                <tr class="table-success table-group-divider">
+                    <td colspan="3" class="table-active">Total Cost</td>
+                    <td>{{ total_cost }}₹</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button title="Confirm Order" data-bs-toggle="modal" data-bs-target="#confirmOrder" class="btn btn-success"><i class="bi bi-check-lg"></i> Confirm Order</button>
+        {% include 'partials/confirm_order.html' %}
+
+        <button title="Delete Cart" data-bs-toggle="modal" data-bs-target="#deleteCart" class="btn btn-danger"><i class="bi bi-trash"></i> Delete Cart</button>
+        {% include 'partials/delete_cart.html' %}
+
+        <a href="{% url 'order_list' %}"><button class="btn btn-success">My Orders</button></a>
+    {% else %}
+        <div class="notFound">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                Your Cart Is Empty
+            </div>
+            <a href="{% url 'order_list' %}"><button class="btn btn-success">My Orders</button></a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+

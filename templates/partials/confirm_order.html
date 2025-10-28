@@ -1,0 +1,20 @@
+
+<div class="modal fade" id="confirmOrder" tabindex="-1" aria-labelledby="confirmOrderLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="confirmOrderLabel">Are you sure?</h1>
+            </div>
+            <div class="modal-body">
+                <p>! You cant cancel the order after payment because we will start prepare the food after order so if you cancel the order to waste the food so think before.</p>
+            </div>
+            <div class="modal-footer"> 
+                <form action="{% url 'submit_cart' %}" method="post">
+                    {% csrf_token %}
+                    <button type="button" class="btn btn-secondary bi bi-x-lg" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success">Confirm</button>
+                </form>            
+            </div>
+        </div>
+    </div>
+</div>

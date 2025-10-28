@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+
+<style>
+    @media (max-width:767px) {
+        .table {
+            font-size: 12px !important;
+        }
+
+        th, td {
+            padding: 5px !important;
+        }
+
+        .btn {
+            font-size: 10px !important;
+            padding: 4px 8px !important;
+        }
+    }
+</style>
+
+<div class="container mt-5" style="min-height: 70vh">
+    {% for msg in messages %}
+    <div class="alert {% if msg.tags == 'error' %} alert-danger {% else %} alert-{{ msg.tags }} {% endif %} alert-dismissible fade show" role="alert">
+        <strong>{{ msg }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    
+    {% if order %}
+        <h1>Order Details</h1>
+        <p>Order ID: {{ order.id }}</p>
+        <p>Placed on: {{ order.created_at }}</p>
+
+        <table class="table table-striped-columns">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.portion.food.title }} {{ item.portion.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.portion.price }}₹</td>
+                    <td>{{ item.total_price }}₹</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p><strong>Total Cost:</strong> ₹{{ total_cost }}</p>
+    {% else %}
+        <div class="notFound">
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                You Don't Have Any Oders
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+
+{% endblock %}

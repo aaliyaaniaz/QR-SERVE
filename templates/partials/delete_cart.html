@@ -1,0 +1,14 @@
+
+<div class="modal fade" id="deleteCart" tabindex="-1" aria-labelledby="deleteCartLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="deleteCartLabel">Are you sure? You want to delete</h1>
+            </div>
+            <div class="modal-footer">             
+                <button type="button" class="btn btn-secondary bi bi-x-lg" data-bs-dismiss="modal">Close</button>
+                <a href="{% url 'delete_cart' %}"><button class="btn btn-danger">Delete Cart</button></a>
+            </div>
+        </div>
+    </div>
+</div>
